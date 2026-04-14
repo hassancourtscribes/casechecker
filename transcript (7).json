@@ -1,0 +1,1220 @@
+{
+    "completedAt": 1775765890343,
+    "events": [
+        {
+            "endTime": 2.68,
+            "primarySpeaker": false,
+            "sentenceClass": "Others",
+            "seqId": 0,
+            "speaker": "S1",
+            "startTime": 0,
+            "text": "Good afternoon John."
+        },
+        {
+            "endTime": 5.44,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 1,
+            "speaker": "S1",
+            "startTime": 2.68,
+            "text": "Thank you for taking the time to speak with me today."
+        },
+        {
+            "endTime": 10.68,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 2,
+            "speaker": "S1",
+            "startTime": 5.44,
+            "text": "Before we start, I want to remind you that this conversation is being recorded."
+        },
+        {
+            "endTime": 14.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 3,
+            "speaker": "S1",
+            "startTime": 10.68,
+            "text": "Can you confirm that you understand and agree to this?"
+        },
+        {
+            "endTime": 17.64,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 4,
+            "speaker": "S2",
+            "startTime": 14.36,
+            "text": "Yes, I understand and agree."
+        },
+        {
+            "endTime": 19.4,
+            "primarySpeaker": false,
+            "sentenceClass": "Others",
+            "seqId": 5,
+            "speaker": "S1",
+            "startTime": 17.64,
+            "text": "Great."
+        },
+        {
+            "endTime": 20.32,
+            "primarySpeaker": false,
+            "sentenceClass": "Others",
+            "seqId": 6,
+            "speaker": "S1",
+            "startTime": 19.4,
+            "text": "Thank you."
+        },
+        {
+            "endTime": 26.6,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 7,
+            "speaker": "S1",
+            "startTime": 20.32,
+            "text": "To start, could you please confirm your full name, address and contact number?"
+        },
+        {
+            "endTime": 27.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 8,
+            "speaker": "S2",
+            "startTime": 26.6,
+            "text": "Sure."
+        },
+        {
+            "endTime": 42.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 9,
+            "speaker": "S2",
+            "startTime": 27.8,
+            "text": "My full name is John Robert Smith, and I live at 456 Pine Street, Chicago, Illinois, and my phone number is (312)\u00a0555-0199."
+        },
+        {
+            "endTime": 44.6,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 10,
+            "speaker": "S1",
+            "startTime": 42.08,
+            "text": "Thank you, Mr. Smith."
+        },
+        {
+            "endTime": 51.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 11,
+            "speaker": "S1",
+            "startTime": 44.6,
+            "text": "Now, could you provide the make model and year of the car that was stolen?"
+        },
+        {
+            "endTime": 58.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 12,
+            "speaker": "S2",
+            "startTime": 51.08,
+            "text": "Yes, it was a 2022 Toyota Camry and the color was black."
+        },
+        {
+            "endTime": 63.06,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 13,
+            "speaker": "S1",
+            "startTime": 58.8,
+            "text": "And when did you first notice the car was missing?"
+        },
+        {
+            "endTime": 65.74,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 14,
+            "speaker": "S2",
+            "startTime": 63.06,
+            "text": "It was on September 4th."
+        },
+        {
+            "endTime": 70.5,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 15,
+            "speaker": "S2",
+            "startTime": 65.74,
+            "text": "I went out to the driveway around 7 a.m. and it wasn't there."
+        },
+        {
+            "endTime": 76.22,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 16,
+            "speaker": "S1",
+            "startTime": 70.5,
+            "text": "I see, did you use the car at any point the day before?"
+        },
+        {
+            "endTime": 80.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 17,
+            "speaker": "S2",
+            "startTime": 76.22,
+            "text": "Yes, I drove it to work and returned home around 6:30 p.m.."
+        },
+        {
+            "endTime": 88.02,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 18,
+            "speaker": "S1",
+            "startTime": 80.82,
+            "text": "Were there any signs of forced entry or damage in the area where the car was parked?"
+        },
+        {
+            "endTime": 89.3,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 19,
+            "speaker": "S2",
+            "startTime": 88.02,
+            "text": "No."
+        },
+        {
+            "endTime": 90.98,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 20,
+            "speaker": "S2",
+            "startTime": 89.3,
+            "text": "Nothing seemed unusual."
+        },
+        {
+            "endTime": 97.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 21,
+            "speaker": "S2",
+            "startTime": 90.98,
+            "text": "The driveway was clear and there weren't any broken glass or parts left behind or anything like that."
+        },
+        {
+            "endTime": 99.5,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 22,
+            "speaker": "S1",
+            "startTime": 97.82,
+            "text": "Got it."
+        },
+        {
+            "endTime": 101.74,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 23,
+            "speaker": "S1",
+            "startTime": 99.5,
+            "text": "Did you have any spare keys?"
+        },
+        {
+            "endTime": 104.58,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 24,
+            "speaker": "S1",
+            "startTime": 101.74,
+            "text": "And if so, where do you typically keep them?"
+        },
+        {
+            "endTime": 106.22,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 25,
+            "speaker": "S2",
+            "startTime": 104.58,
+            "text": "I do have a spare key."
+        },
+        {
+            "endTime": 112.06,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 26,
+            "speaker": "S2",
+            "startTime": 106.22,
+            "text": "Uh, it's usually in a drawer in the kitchen, but I double checked and it's still there."
+        },
+        {
+            "endTime": 114.3,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 27,
+            "speaker": "S1",
+            "startTime": 112.06,
+            "text": "Understood."
+        },
+        {
+            "endTime": 120.0,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 28,
+            "speaker": "S1",
+            "startTime": 114.3,
+            "text": "Can you walk me through what you did once you discovered the car was missing."
+        },
+        {
+            "endTime": 127.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 29,
+            "speaker": "S2",
+            "startTime": 120.0,
+            "text": "Well, I immediately checked the surrounding streets to make sure it hadn't been towed or moved."
+        },
+        {
+            "endTime": 128.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 30,
+            "speaker": "S2",
+            "startTime": 127.56,
+            "text": "Uh."
+        },
+        {
+            "endTime": 131.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 31,
+            "speaker": "S2",
+            "startTime": 128.08,
+            "text": "When I couldn't find it, I called the police and reported it stolen."
+        },
+        {
+            "endTime": 135.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 32,
+            "speaker": "S1",
+            "startTime": 131.56,
+            "text": "Did you receive a police report number?"
+        },
+        {
+            "endTime": 142.16,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 33,
+            "speaker": "S2",
+            "startTime": 135.36,
+            "text": "Yes, it's, uh, 2024-56789."
+        },
+        {
+            "endTime": 143.88,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 34,
+            "speaker": "S1",
+            "startTime": 142.16,
+            "text": "Thank you."
+        },
+        {
+            "endTime": 150.28,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 35,
+            "speaker": "S1",
+            "startTime": 143.88,
+            "text": "Now, I'd like to ask about any valuables that may have been in the car at the time of the theft."
+        },
+        {
+            "endTime": 152.44,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 36,
+            "speaker": "S2",
+            "startTime": 150.28,
+            "text": "Yes."
+        },
+        {
+            "endTime": 157.6,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 37,
+            "speaker": "S2",
+            "startTime": 152.44,
+            "text": "Uh, there was my work laptop, uh, a leather briefcase and a few personal items."
+        },
+        {
+            "endTime": 159.12,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 38,
+            "speaker": "S2",
+            "startTime": 157.6,
+            "text": "Like a pair of sunglasses."
+        },
+        {
+            "endTime": 160.72,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 39,
+            "speaker": "S1",
+            "startTime": 159.12,
+            "text": "Got it."
+        },
+        {
+            "endTime": 164.88,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 40,
+            "speaker": "S1",
+            "startTime": 160.72,
+            "text": "Approximately what was the value of these items?"
+        },
+        {
+            "endTime": 167.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 41,
+            "speaker": "S2",
+            "startTime": 164.88,
+            "text": "Uh, the laptop was about $1,200."
+        },
+        {
+            "endTime": 169.88,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 42,
+            "speaker": "S2",
+            "startTime": 167.8,
+            "text": "The briefcase around 300."
+        },
+        {
+            "endTime": 173.6,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 43,
+            "speaker": "S2",
+            "startTime": 169.88,
+            "text": "And the sunglasses, about 150."
+        },
+        {
+            "endTime": 175.52,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 44,
+            "speaker": "S1",
+            "startTime": 173.6,
+            "text": "Okay."
+        },
+        {
+            "endTime": 183.18,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 45,
+            "speaker": "S1",
+            "startTime": 175.52,
+            "text": "Were any of these items entered separately, such as through your homeowners or renters insurance policy."
+        },
+        {
+            "endTime": 184.66,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 46,
+            "speaker": "S2",
+            "startTime": 183.18,
+            "text": "No, they were not."
+        },
+        {
+            "endTime": 187.38,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 47,
+            "speaker": "S1",
+            "startTime": 184.66,
+            "text": "Understood."
+        },
+        {
+            "endTime": 194.54,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 48,
+            "speaker": "S1",
+            "startTime": 187.38,
+            "text": "Now, Mr. Smith, I'd like to ask a few more detailed questions about your activities in the days leading up to the theft."
+        },
+        {
+            "endTime": 200.78,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 49,
+            "speaker": "S1",
+            "startTime": 194.54,
+            "text": "Did you notice any unfamiliar people or vehicles in your neighborhood recently?"
+        },
+        {
+            "endTime": 209.78,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 50,
+            "speaker": "S2",
+            "startTime": 200.78,
+            "text": "Um, now that you mention it, there was a dark SUV parked down the street a couple of times last week."
+        },
+        {
+            "endTime": 213.62,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 51,
+            "speaker": "S2",
+            "startTime": 209.78,
+            "text": "Uh, but I didn't think much of it, much of it at the time."
+        },
+        {
+            "endTime": 217.86,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 52,
+            "speaker": "S1",
+            "startTime": 213.62,
+            "text": "Do you recall any details about the SUV?"
+        },
+        {
+            "endTime": 222.5,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 53,
+            "speaker": "S1",
+            "startTime": 217.86,
+            "text": "For example, the make model or any distinguishing features?"
+        },
+        {
+            "endTime": 232.5,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 54,
+            "speaker": "S2",
+            "startTime": 222.5,
+            "text": "Well, I didn't really go up close to look at it, but it looked like a black Ford Explorer, maybe a 2018 or 19 model."
+        },
+        {
+            "endTime": 236.18,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 55,
+            "speaker": "S2",
+            "startTime": 232.5,
+            "text": "I, you know, as I said, I didn't, you know, get up close."
+        },
+        {
+            "endTime": 238.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 56,
+            "speaker": "S2",
+            "startTime": 236.18,
+            "text": "So I didn't get the license plate number either."
+        },
+        {
+            "endTime": 241.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 57,
+            "speaker": "S1",
+            "startTime": 238.8,
+            "text": "That's helpful."
+        },
+        {
+            "endTime": 242.48,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 58,
+            "speaker": "S1",
+            "startTime": 241.36,
+            "text": "I'll make a note of it."
+        },
+        {
+            "endTime": 244.16,
+            "primarySpeaker": false,
+            "sentenceClass": "Others",
+            "seqId": 59,
+            "speaker": "S1",
+            "startTime": 242.48,
+            "text": "Moving on."
+        },
+        {
+            "endTime": 250.32,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 60,
+            "speaker": "S1",
+            "startTime": 244.16,
+            "text": "Do you have any security cameras or neighbors who might have cameras that face your driveway or the street?"
+        },
+        {
+            "endTime": 258.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 61,
+            "speaker": "S2",
+            "startTime": 250.32,
+            "text": "Unfortunately, I don't have any cameras, but my next door neighbor has a doorbell camera."
+        },
+        {
+            "endTime": 264.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 62,
+            "speaker": "S2",
+            "startTime": 258.36,
+            "text": "I'm not sure if it was a ring or something like that, but I haven't had a chance to ask if it captured anything yet."
+        },
+        {
+            "endTime": 269.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 63,
+            "speaker": "S1",
+            "startTime": 264.56,
+            "text": "Are you in contact with your neighbor by any chance?"
+        },
+        {
+            "endTime": 273.2,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 64,
+            "speaker": "S2",
+            "startTime": 269.08,
+            "text": "Uh, not not recently."
+        },
+        {
+            "endTime": 280.6,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 65,
+            "speaker": "S2",
+            "startTime": 273.2,
+            "text": "The last time I had any work done was about three months ago when I had the driveway repaved."
+        },
+        {
+            "endTime": 282.0,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 66,
+            "speaker": "S1",
+            "startTime": 280.6,
+            "text": "Okay."
+        },
+        {
+            "endTime": 285.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 67,
+            "speaker": "S1",
+            "startTime": 282.0,
+            "text": "Are you able to reach out to your neighbor?"
+        },
+        {
+            "endTime": 287.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 68,
+            "speaker": "S2",
+            "startTime": 285.08,
+            "text": "Yes."
+        },
+        {
+            "endTime": 288.96,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 69,
+            "speaker": "S2",
+            "startTime": 287.8,
+            "text": "Yes I can."
+        },
+        {
+            "endTime": 289.44,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 70,
+            "speaker": "S2",
+            "startTime": 288.96,
+            "text": "Sure."
+        },
+        {
+            "endTime": 290.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 71,
+            "speaker": "S1",
+            "startTime": 289.44,
+            "text": "Okay."
+        },
+        {
+            "endTime": 297.98,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 72,
+            "speaker": "S1",
+            "startTime": 290.56,
+            "text": "I recommend reaching out to your neighbor as soon as possible, because video footage can be very valuable in these investigations."
+        },
+        {
+            "endTime": 303.78,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 73,
+            "speaker": "S1",
+            "startTime": 297.98,
+            "text": "I now want to go over a few details about your car security system."
+        },
+        {
+            "endTime": 308.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 74,
+            "speaker": "S1",
+            "startTime": 303.78,
+            "text": "Was the car equipped with any anti-theft devices or tracking technology?"
+        },
+        {
+            "endTime": 318.06,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 75,
+            "speaker": "S2",
+            "startTime": 308.82,
+            "text": "Yes, it had a factory installed alarm system, but I don't have any aftermarket tracking devices like a camera or something like that."
+        },
+        {
+            "endTime": 320.18,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 76,
+            "speaker": "S1",
+            "startTime": 318.06,
+            "text": "Got it."
+        },
+        {
+            "endTime": 323.54,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 77,
+            "speaker": "S1",
+            "startTime": 320.18,
+            "text": "And was the alarm activated when you last parked the car?"
+        },
+        {
+            "endTime": 326.98,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 78,
+            "speaker": "S2",
+            "startTime": 323.54,
+            "text": "Uh, yes."
+        },
+        {
+            "endTime": 328.62,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 79,
+            "speaker": "S2",
+            "startTime": 326.98,
+            "text": "Yes, yes, I believe it was."
+        },
+        {
+            "endTime": 333.3,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 80,
+            "speaker": "S2",
+            "startTime": 328.62,
+            "text": "I always make sure to lock the car and activate the alarm, so I'm sure it was."
+        },
+        {
+            "endTime": 334.78,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 81,
+            "speaker": "S1",
+            "startTime": 333.3,
+            "text": "Good to know."
+        },
+        {
+            "endTime": 342.58,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 82,
+            "speaker": "S1",
+            "startTime": 334.78,
+            "text": "Have you ever experienced any issues with the alarm system, such as false alarms or it not activating properly?"
+        },
+        {
+            "endTime": 346.5,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 83,
+            "speaker": "S2",
+            "startTime": 342.58,
+            "text": "No, it's always worked as as expected."
+        },
+        {
+            "endTime": 348.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 84,
+            "speaker": "S1",
+            "startTime": 346.5,
+            "text": "Okay."
+        },
+        {
+            "endTime": 351.94,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 85,
+            "speaker": "S1",
+            "startTime": 348.82,
+            "text": "Let's talk about your car insurance policy."
+        },
+        {
+            "endTime": 357.76,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 86,
+            "speaker": "S1",
+            "startTime": 351.94,
+            "text": "How long have you been insured with Allstate and have you ever filed any claims in the past?"
+        },
+        {
+            "endTime": 362.24,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 87,
+            "speaker": "S2",
+            "startTime": 357.76,
+            "text": "I've been insured with you guys for about five years."
+        },
+        {
+            "endTime": 364.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 88,
+            "speaker": "S2",
+            "startTime": 362.24,
+            "text": "And no, I haven't filed any claims before this."
+        },
+        {
+            "endTime": 366.64,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 89,
+            "speaker": "S1",
+            "startTime": 364.8,
+            "text": "That's helpful."
+        },
+        {
+            "endTime": 367.2,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 90,
+            "speaker": "S1",
+            "startTime": 366.64,
+            "text": "Thank you."
+        },
+        {
+            "endTime": 371.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 91,
+            "speaker": "S1",
+            "startTime": 367.2,
+            "text": "Now, could you describe the condition of the car at the time it was stolen?"
+        },
+        {
+            "endTime": 376.76,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 92,
+            "speaker": "S1",
+            "startTime": 371.56,
+            "text": "For example, were there any pre-existing damages or mechanical issues?"
+        },
+        {
+            "endTime": 379.28,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 93,
+            "speaker": "S2",
+            "startTime": 376.76,
+            "text": "No, it was in great condition."
+        },
+        {
+            "endTime": 382.04,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 94,
+            "speaker": "S2",
+            "startTime": 379.28,
+            "text": "I keep it well maintained and it had it."
+        },
+        {
+            "endTime": 384.24,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 95,
+            "speaker": "S2",
+            "startTime": 382.04,
+            "text": "I had it service just a month ago."
+        },
+        {
+            "endTime": 388.16,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 96,
+            "speaker": "S1",
+            "startTime": 384.24,
+            "text": "What do you get done when you got it serviced?"
+        },
+        {
+            "endTime": 392.0,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 97,
+            "speaker": "S2",
+            "startTime": 388.16,
+            "text": "Oh, just your, you know, regular checkup."
+        },
+        {
+            "endTime": 393.52,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 98,
+            "speaker": "S2",
+            "startTime": 392.0,
+            "text": "Regular checkup."
+        },
+        {
+            "endTime": 401.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 99,
+            "speaker": "S2",
+            "startTime": 393.52,
+            "text": "There was really nothing, um, uh, wrong with it, but it was just, you know, your routine maintenance."
+        },
+        {
+            "endTime": 402.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 100,
+            "speaker": "S1",
+            "startTime": 401.36,
+            "text": "Okay."
+        },
+        {
+            "endTime": 407.12,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 101,
+            "speaker": "S1",
+            "startTime": 402.8,
+            "text": "You mentioned that you drove the car to work the day before it was stolen."
+        },
+        {
+            "endTime": 412.44,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 102,
+            "speaker": "S1",
+            "startTime": 407.12,
+            "text": "Did you make any stops on the way home or leave the car unattended in a public place?"
+        },
+        {
+            "endTime": 416.42,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 103,
+            "speaker": "S2",
+            "startTime": 412.44,
+            "text": "No, I drove straight home and parked it in my driveway."
+        },
+        {
+            "endTime": 419.14,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 104,
+            "speaker": "S1",
+            "startTime": 416.42,
+            "text": "Okay."
+        },
+        {
+            "endTime": 423.62,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 105,
+            "speaker": "S1",
+            "startTime": 419.14,
+            "text": "Can you recall if you noticed anything unusual when you arrived home that evening?"
+        },
+        {
+            "endTime": 426.54,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 106,
+            "speaker": "S2",
+            "startTime": 423.62,
+            "text": "No, everything seemed normal."
+        },
+        {
+            "endTime": 427.7,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 107,
+            "speaker": "S2",
+            "startTime": 426.54,
+            "text": "The street was quiet."
+        },
+        {
+            "endTime": 430.42,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 108,
+            "speaker": "S2",
+            "startTime": 427.7,
+            "text": "Neighbors were already inside."
+        },
+        {
+            "endTime": 436.62,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 109,
+            "speaker": "S2",
+            "startTime": 430.42,
+            "text": "And as I as I said earlier, there was that one SUV parked down the street."
+        },
+        {
+            "endTime": 438.46,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 110,
+            "speaker": "S2",
+            "startTime": 436.62,
+            "text": "That was a little unusual."
+        },
+        {
+            "endTime": 442.7,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 111,
+            "speaker": "S1",
+            "startTime": 438.46,
+            "text": "Okay, thank you for confirming that."
+        },
+        {
+            "endTime": 445.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 112,
+            "speaker": "S1",
+            "startTime": 442.7,
+            "text": "I'd like to ask about any recent changes in your routine."
+        },
+        {
+            "endTime": 454.74,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 113,
+            "speaker": "S1",
+            "startTime": 445.82,
+            "text": "Have you taken any new routes to work, or started any new activities that might have exposed your car to unfamiliar areas or individuals?"
+        },
+        {
+            "endTime": 455.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 114,
+            "speaker": "S2",
+            "startTime": 454.74,
+            "text": "No."
+        },
+        {
+            "endTime": 458.78,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 115,
+            "speaker": "S2",
+            "startTime": 455.82,
+            "text": "My routine has been pretty much the same for the past year."
+        },
+        {
+            "endTime": 464.94,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 116,
+            "speaker": "S2",
+            "startTime": 458.78,
+            "text": "I take the same route to work every day and haven't made any any significant changes."
+        },
+        {
+            "endTime": 472.82,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 117,
+            "speaker": "S1",
+            "startTime": 464.94,
+            "text": "Okay, now let's go over a few verification questions to confirm some of your policy details."
+        },
+        {
+            "endTime": 478.8,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 118,
+            "speaker": "S1",
+            "startTime": 472.82,
+            "text": "Can you tell me the type of coverage you have and any optional add ons included in your policy?"
+        },
+        {
+            "endTime": 485.4,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 119,
+            "speaker": "S2",
+            "startTime": 478.8,
+            "text": "Yeah, I have comprehensive coverage with a few add ons, including roadside assistance and rental reimbursement."
+        },
+        {
+            "endTime": 487.08,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 120,
+            "speaker": "S1",
+            "startTime": 485.4,
+            "text": "Thank you."
+        },
+        {
+            "endTime": 491.4,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 121,
+            "speaker": "S1",
+            "startTime": 487.08,
+            "text": "Have you already arranged for a rental car or do you need assistance with that?"
+        },
+        {
+            "endTime": 493.12,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 122,
+            "speaker": "S2",
+            "startTime": 491.4,
+            "text": "No, I haven't yet."
+        },
+        {
+            "endTime": 495.28,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 123,
+            "speaker": "S2",
+            "startTime": 493.12,
+            "text": "I'm still trying to figure out my next steps."
+        },
+        {
+            "endTime": 498.84,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 124,
+            "speaker": "S1",
+            "startTime": 495.28,
+            "text": "Okay, we can help facilitate that if needed."
+        },
+        {
+            "endTime": 504.04,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 125,
+            "speaker": "S1",
+            "startTime": 498.84,
+            "text": "Is there anything else you think would be helpful for us to know during this investigation?"
+        },
+        {
+            "endTime": 510.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 126,
+            "speaker": "S2",
+            "startTime": 504.04,
+            "text": "Not that I can think of at the moment, but I'll let you know if anything comes to mind."
+        },
+        {
+            "endTime": 515.92,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 127,
+            "speaker": "S2",
+            "startTime": 510.36,
+            "text": "You know, it seems, you know, again, I have no idea."
+        },
+        {
+            "endTime": 517.52,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 128,
+            "speaker": "S2",
+            "startTime": 515.92,
+            "text": "No idea what happened here."
+        },
+        {
+            "endTime": 520.56,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 129,
+            "speaker": "S1",
+            "startTime": 517.52,
+            "text": "Okay, I appreciate that."
+        },
+        {
+            "endTime": 525.92,
+            "primarySpeaker": false,
+            "sentenceClass": "Answer",
+            "seqId": 130,
+            "speaker": "S1",
+            "startTime": 520.56,
+            "text": "We'll review the information thoroughly and follow up if we need any additional details."
+        },
+        {
+            "endTime": 530.36,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 131,
+            "speaker": "S1",
+            "startTime": 525.92,
+            "text": "Thank you for your time, and we'll keep you updated on the progress of the investigation."
+        },
+        {
+            "endTime": 532.92,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 132,
+            "speaker": "S2",
+            "startTime": 530.36,
+            "text": "You're welcome."
+        },
+        {
+            "endTime": 533.64,
+            "primarySpeaker": false,
+            "sentenceClass": "Question",
+            "seqId": 133,
+            "speaker": "S2",
+            "startTime": 532.92,
+            "text": "Take care."
+        },
+        {
+            "endTime": 534.16,
+            "primarySpeaker": false,
+            "sentenceClass": "Others",
+            "seqId": 134,
+            "speaker": "S2",
+            "startTime": 533.64,
+            "text": "Thank you."
+        }
+    ]
+}
