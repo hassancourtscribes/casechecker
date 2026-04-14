@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_CASECHECKER_API ?? "http://localhost:8000";
@@ -43,7 +43,84 @@ type AnalyzeResponse = {
   utterances_total: number;
   utterances_analyzed: number;
   capped: boolean;
+  analysis_run_id?: string | null;
 };
+
+type BatchTiming = {
+  batch_number: number;
+  statement_count: number;
+  duration_ms: number;
+};
+
+type IndexingMetrics = {
+  file_batch_id: string;
+  file_count: number;
+  upload_duration_ms: number;
+  indexing_duration_ms: number;
+  total_duration_ms: number;
+};
+
+type AnalysisSettings = {
+  model_name: string;
+  batch_size: number;
+  context_window: number;
+  max_utterances?: number | null;
+};
+
+type AnalysisComment = {
+  id: string;
+  body: string;
+  created_at: string;
+};
+
+type AnalysisRunSummary = {
+  id: string;
+  created_at: string;
+  vector_store_id: string;
+  model_name: string;
+  utterances_total: number;
+  utterances_analyzed: number;
+  contradiction_count: number;
+  insufficient_evidence_count: number;
+  comment_count: number;
+  settings: AnalysisSettings;
+  analysis_duration_ms?: number | null;
+};
+
+type TranscriptStatement = {
+  text?: string | null;
+  statement?: string | null;
+  id?: string | null;
+  seqId?: number | null;
+  speaker?: string | null;
+  startTime?: number | null;
+  endTime?: number | null;
+  sentenceClass?: string | null;
+};
+
+type AnalysisRunDetail = {
+  id: string;
+  created_at: string;
+  vector_store_id: string;
+  settings: AnalysisSettings;
+  transcript: TranscriptStatement[];
+  results: StatementResult[];
+  utterances_total: number;
+  utterances_analyzed: number;
+  capped: boolean;
+  contradiction_count: number;
+  insufficient_evidence_count: number;
+  analysis_duration_ms?: number | null;
+  indexing?: IndexingMetrics | null;
+  batch_timings: BatchTiming[];
+  comments: AnalysisComment[];
+};
+
+function formatDuration(ms: number | null | undefined): string | null {
+  if (ms == null) return null;
+  if (ms < 1000) return `${ms} ms`;
+  return `${(ms / 1000).toFixed(ms >= 10000 ? 1 : 2)} s`;
+}
 
 function formatAxiosError(e: unknown): string {
   if (!axios.isAxiosError(e)) return String(e);
@@ -88,6 +165,76 @@ export default function Home() {
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<AnalyzeResponse | null>(null);
+  const [savedRuns, setSavedRuns] = useState<AnalysisRunSummary[]>([]);
+  const [historyEnabled, setHistoryEnabled] = useState(true);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [activeRun, setActiveRun] = useState<AnalysisRunDetail | null>(null);
+  const [commentDraft, setCommentDraft] = useState("");
+  const [commentSaving, setCommentSaving] = useState(false);
+
+  const applyRunDetail = useCallback((detail: AnalysisRunDetail) => {
+    setActiveRun(detail);
+    setResults({
+      vector_store_id: detail.vector_store_id,
+      results: detail.results,
+      utterances_total: detail.utterances_total,
+      utterances_analyzed: detail.utterances_analyzed,
+      capped: detail.capped,
+      analysis_run_id: detail.id,
+    });
+  }, []);
+
+  const loadHistory = useCallback(async () => {
+    setHistoryLoading(true);
+    try {
+      const res = await axios.get<AnalysisRunSummary[]>(`${API_BASE}/analysis-runs`);
+      setSavedRuns(res.data);
+      setHistoryEnabled(true);
+    } catch (e: unknown) {
+      if (axios.isAxiosError(e) && e.response?.status === 503) {
+        setHistoryEnabled(false);
+        setSavedRuns([]);
+      } else {
+        setError(formatAxiosError(e));
+      }
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, []);
+
+  const loadRun = useCallback(
+    async (runId: string) => {
+      try {
+        const res = await axios.get<AnalysisRunDetail>(`${API_BASE}/analysis-runs/${runId}`);
+        applyRunDetail(res.data);
+      } catch (e: unknown) {
+        setError(formatAxiosError(e));
+      }
+    },
+    [applyRunDetail],
+  );
+
+  const saveComment = useCallback(async () => {
+    if (!activeRun) return;
+    const body = commentDraft.trim();
+    if (!body) return;
+    setCommentSaving(true);
+    try {
+      await axios.post<AnalysisComment>(`${API_BASE}/analysis-runs/${activeRun.id}/comments`, {
+        body,
+      });
+      setCommentDraft("");
+      await Promise.all([loadHistory(), loadRun(activeRun.id)]);
+    } catch (e: unknown) {
+      setError(formatAxiosError(e));
+    } finally {
+      setCommentSaving(false);
+    }
+  }, [activeRun, commentDraft, loadHistory, loadRun]);
+
+  useEffect(() => {
+    void loadHistory();
+  }, [loadHistory]);
 
   const uploadFiles = useCallback(async () => {
     setError(null);
@@ -107,8 +254,17 @@ export default function Home() {
         file_batch_id: string;
         file_count: number;
         status: string;
+        upload_duration_ms?: number;
+        indexing_duration_ms?: number;
+        total_duration_ms?: number;
       }>(`${API_BASE}/upload-files/`, formData);
-      setUploadInfo(`Indexed ${res.data.file_count} file(s). Ready to analyze.`);
+      const totalLabel = formatDuration(res.data.total_duration_ms);
+      const indexLabel = formatDuration(res.data.indexing_duration_ms);
+      setUploadInfo(
+        `Indexed ${res.data.file_count} file(s)${
+          totalLabel ? ` in ${totalLabel}` : ""
+        }${indexLabel ? ` (indexing ${indexLabel})` : ""}. Ready to analyze.`,
+      );
     } catch (e: unknown) {
       setError(formatAxiosError(e));
     } finally {
@@ -119,6 +275,7 @@ export default function Home() {
   const analyzeTranscript = useCallback(async () => {
     setError(null);
     setResults(null);
+    setActiveRun(null);
     setAnalyzeNote(null);
     setStreamProgress(null);
     if (!transcriptFile) {
@@ -135,7 +292,7 @@ export default function Home() {
     }
     setLoading("analyze");
     setAnalyzeNote(
-      "Processing one sentence at a time — results appear below as each finishes.",
+      "Processing statements in small batches with rolling context — results appear below as each batch finishes.",
     );
     try {
       const res = await fetch(`${API_BASE}/analyze-transcript-stream`, {
@@ -168,6 +325,7 @@ export default function Home() {
           utterances_total?: number;
           utterances_to_process?: number;
           capped?: boolean;
+          analysis_run_id?: string;
           progress?: number;
           total?: number;
           data?: StatementResult;
@@ -206,6 +364,9 @@ export default function Home() {
             };
           });
         }
+        if (msg.type === "done" && msg.analysis_run_id) {
+          void Promise.all([loadHistory(), loadRun(msg.analysis_run_id)]);
+        }
       };
 
       while (true) {
@@ -231,7 +392,7 @@ export default function Home() {
       setAnalyzeNote(null);
       setStreamProgress(null);
     }
-  }, [transcriptFile]);
+  }, [loadHistory, loadRun, transcriptFile]);
 
   const summary = useMemo(() => {
     if (!results) return null;
@@ -337,6 +498,13 @@ export default function Home() {
             )}
         </section>
 
+        {!historyEnabled && (
+          <div className="mb-10 rounded-lg border border-amber-900/50 bg-amber-950/30 px-4 py-3 text-sm text-amber-100/90">
+            Analysis history is disabled until the API has a{" "}
+            <code className="font-mono text-amber-200">DATABASE_URL</code>.
+          </div>
+        )}
+
         {results != null && (
           <section className="space-y-6">
             <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">
@@ -366,7 +534,133 @@ export default function Home() {
                   the API <code className="font-mono">.env</code> (slower).
                 </p>
               )}
+              {activeRun && (
+                <p className="mt-2 text-zinc-500">
+                  Saved run{" "}
+                  <code className="font-mono text-zinc-300">{activeRun.id}</code> using{" "}
+                  <code className="font-mono text-zinc-300">
+                    {activeRun.settings.model_name}
+                  </code>
+                  , batch size{" "}
+                  <code className="font-mono text-zinc-300">
+                    {activeRun.settings.batch_size}
+                  </code>
+                  , context window{" "}
+                  <code className="font-mono text-zinc-300">
+                    {activeRun.settings.context_window}
+                  </code>
+                  {activeRun.analysis_duration_ms != null
+                    ? `, total analysis time ${formatDuration(activeRun.analysis_duration_ms)}.`
+                    : "."}
+                </p>
+              )}
             </div>
+
+            {activeRun && (activeRun.indexing || activeRun.batch_timings.length > 0) && (
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                  Runtime Metrics
+                </p>
+                {activeRun.indexing && (
+                  <div className="mt-3 rounded-lg border border-zinc-800 bg-black/20 px-3 py-3 text-sm text-zinc-300">
+                    <p className="font-medium text-zinc-200">Vector store indexing</p>
+                    <p className="mt-1 text-xs text-zinc-500">
+                      Batch <code className="font-mono">{activeRun.indexing.file_batch_id}</code> ·
+                      Files {activeRun.indexing.file_count}
+                    </p>
+                    <p className="mt-2">
+                      Upload {formatDuration(activeRun.indexing.upload_duration_ms)} · Indexing{" "}
+                      {formatDuration(activeRun.indexing.indexing_duration_ms)} · Total{" "}
+                      {formatDuration(activeRun.indexing.total_duration_ms)}
+                    </p>
+                  </div>
+                )}
+                {activeRun.batch_timings.length > 0 && (
+                  <div className="mt-3 rounded-lg border border-zinc-800">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-zinc-800 bg-zinc-950/80">
+                          <th className="px-3 py-2 font-medium text-zinc-500">Batch</th>
+                          <th className="px-3 py-2 font-medium text-zinc-500">Statements</th>
+                          <th className="px-3 py-2 font-medium text-zinc-500">Time taken</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {activeRun.batch_timings.map((batch) => (
+                          <tr
+                            key={batch.batch_number}
+                            className="border-b border-zinc-800/80 last:border-0"
+                          >
+                            <td className="px-3 py-2.5 font-mono text-zinc-300">
+                              {batch.batch_number}
+                            </td>
+                            <td className="px-3 py-2.5 text-zinc-300">
+                              {batch.statement_count}
+                            </td>
+                            <td className="px-3 py-2.5 text-zinc-200">
+                              {formatDuration(batch.duration_ms)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {activeRun && (
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                      Comments
+                    </p>
+                    <p className="mt-1 text-sm text-zinc-400">
+                      Save notes for this analysis run and revisit them later.
+                    </p>
+                  </div>
+                  <span className="text-xs text-zinc-500">
+                    {new Date(activeRun.created_at).toLocaleString()}
+                  </span>
+                </div>
+                <textarea
+                  value={commentDraft}
+                  onChange={(e) => setCommentDraft(e.target.value)}
+                  placeholder="Add a note about this analysis, the settings used, or what it was for..."
+                  className="mt-3 min-h-24 w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-zinc-700"
+                />
+                <div className="mt-3 flex justify-end">
+                  <button
+                    type="button"
+                    disabled={commentSaving || commentDraft.trim().length === 0}
+                    onClick={saveComment}
+                    className="rounded-lg bg-zinc-100 px-3 py-2 text-sm font-medium text-zinc-950 hover:bg-white disabled:opacity-40"
+                  >
+                    {commentSaving ? "Saving note…" : "Save note"}
+                  </button>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {activeRun.comments.length === 0 ? (
+                    <p className="text-sm text-zinc-500">No notes saved for this analysis yet.</p>
+                  ) : (
+                    activeRun.comments.map((comment) => (
+                      <div
+                        key={comment.id}
+                        className="rounded-lg border border-zinc-800 bg-black/20 px-3 py-2"
+                      >
+                        <div className="text-[11px] text-zinc-500">
+                          {new Date(comment.created_at).toLocaleString()}
+                        </div>
+                        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-zinc-300">
+                          {comment.body}
+                        </p>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
 
             {results.results.length === 0 && results.utterances_total === 0 && (
               <div className="rounded-xl border border-amber-900/50 bg-amber-950/30 px-4 py-4 text-sm text-amber-100/90">
@@ -547,6 +841,68 @@ export default function Home() {
                 );
               })}
             </div>
+          </section>
+        )}
+
+        {historyEnabled && (
+          <section className="mt-10 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+                4. Saved Analyses
+              </h2>
+              <button
+                type="button"
+                onClick={() => void loadHistory()}
+                disabled={historyLoading}
+                className="text-xs text-zinc-500 hover:text-zinc-300 disabled:opacity-40"
+              >
+                {historyLoading ? "Refreshing…" : "Refresh"}
+              </button>
+            </div>
+            {savedRuns.length === 0 ? (
+              <div className="rounded-lg border border-zinc-800 bg-zinc-900/30 px-4 py-3 text-sm text-zinc-500">
+                No saved analyses yet.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {savedRuns.map((run) => {
+                  const active = activeRun?.id === run.id;
+                  return (
+                    <button
+                      key={run.id}
+                      type="button"
+                      onClick={() => void loadRun(run.id)}
+                      className={`w-full rounded-xl border px-4 py-3 text-left transition ${
+                        active
+                          ? "border-emerald-600/50 bg-emerald-950/20"
+                          : "border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 hover:bg-zinc-900/50"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+                        <span className="font-mono text-zinc-300">{run.id.slice(0, 8)}</span>
+                        <span>{new Date(run.created_at).toLocaleString()}</span>
+                        <span>{run.model_name}</span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-300">
+                        <span>Checked {run.utterances_analyzed}</span>
+                        <span>Flags {run.contradiction_count}</span>
+                        <span>Limited evidence {run.insufficient_evidence_count}</span>
+                        <span>Notes {run.comment_count}</span>
+                      </div>
+                      <div className="mt-2 text-xs text-zinc-500">
+                        Batch {run.settings.batch_size} · Context {run.settings.context_window}
+                        {run.settings.max_utterances != null
+                          ? ` · Max ${run.settings.max_utterances}`
+                          : " · Full transcript"}
+                        {run.analysis_duration_ms != null
+                          ? ` · Took ${formatDuration(run.analysis_duration_ms)}`
+                          : ""}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
         )}
       </div>

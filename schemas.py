@@ -1,5 +1,6 @@
 """Pydantic models for API I/O and contradiction analysis."""
 
+from datetime import datetime
 from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -49,6 +50,48 @@ class ContradictionAnalysis(BaseModel):
     conflicting_excerpts: List[ConflictingExcerpt] = Field(default_factory=list)
 
 
+class RetrievedEvidenceReference(BaseModel):
+    """Evidence reference emitted by the model before server-side verification."""
+
+    evidence_excerpt: str = Field(
+        ...,
+        description="Verbatim substring copied from a retrieved case-file chunk.",
+    )
+    source_filename: str
+
+
+class BatchConflictingExcerpt(BaseModel):
+    """Intermediate contradiction citation before chunk ids are assigned."""
+
+    statement_excerpt: str = Field(
+        ...,
+        description="Short verbatim substring from the target statement that conflicts.",
+    )
+    evidence_excerpt: str = Field(
+        ...,
+        description="Verbatim substring copied from the retrieved case-file chunk.",
+    )
+    source_filename: str
+
+
+class BatchStatementAnalysis(BaseModel):
+    """One per-target-statement row returned by the batch model call."""
+
+    statement_index: int
+    contradiction: bool
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    explanation: str
+    insufficient_evidence: bool
+    conflicting_excerpts: List[BatchConflictingExcerpt] = Field(default_factory=list)
+    retrieved_evidence: List[RetrievedEvidenceReference] = Field(default_factory=list)
+
+
+class BatchAnalysisOutput(BaseModel):
+    """Structured batch response from the model before server-side reconciliation."""
+
+    results: List[BatchStatementAnalysis] = Field(default_factory=list)
+
+
 class StatementResult(BaseModel):
     """Per-statement API response."""
 
@@ -82,6 +125,8 @@ class AnalyzeResponse(BaseModel):
         False,
         description="True when CASECHECKER_MAX_UTTERANCES truncated the run.",
     )
+    analysis_run_id: Optional[str] = None
+    analysis_duration_ms: Optional[int] = None
 
 
 class UploadFilesResponse(BaseModel):
@@ -89,6 +134,72 @@ class UploadFilesResponse(BaseModel):
     file_batch_id: str
     file_count: int
     status: str
+    upload_duration_ms: Optional[int] = None
+    indexing_duration_ms: Optional[int] = None
+    total_duration_ms: Optional[int] = None
+
+
+class AnalysisSettings(BaseModel):
+    model_name: str
+    batch_size: int
+    context_window: int
+    max_utterances: Optional[int] = None
+
+
+class BatchTiming(BaseModel):
+    batch_number: int
+    statement_count: int
+    duration_ms: int
+
+
+class IndexingMetrics(BaseModel):
+    file_batch_id: str
+    file_count: int
+    upload_duration_ms: int
+    indexing_duration_ms: int
+    total_duration_ms: int
+
+
+class AnalysisCommentCreate(BaseModel):
+    body: str = Field(..., min_length=1, max_length=5000)
+
+
+class AnalysisComment(BaseModel):
+    id: str
+    body: str
+    created_at: datetime
+
+
+class AnalysisRunSummary(BaseModel):
+    id: str
+    created_at: datetime
+    vector_store_id: str
+    model_name: str
+    utterances_total: int
+    utterances_analyzed: int
+    contradiction_count: int
+    insufficient_evidence_count: int
+    comment_count: int
+    settings: AnalysisSettings
+    analysis_duration_ms: Optional[int] = None
+
+
+class AnalysisRunDetail(BaseModel):
+    id: str
+    created_at: datetime
+    vector_store_id: str
+    settings: AnalysisSettings
+    transcript: List["TranscriptStatement"]
+    results: List[StatementResult]
+    utterances_total: int
+    utterances_analyzed: int
+    capped: bool
+    contradiction_count: int
+    insufficient_evidence_count: int
+    analysis_duration_ms: Optional[int] = None
+    indexing: Optional[IndexingMetrics] = None
+    batch_timings: List[BatchTiming] = Field(default_factory=list)
+    comments: List[AnalysisComment] = Field(default_factory=list)
 
 
 class TranscriptStatement(BaseModel):
